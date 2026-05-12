@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>BUILD OUR DATE 💛</title>
+
+  <link rel="stylesheet"
+        href="style.css">
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+</head>
+
+<body>
+
+  <!-- LOADER -->
+
+  <div id="loader">
+
+    <h1>Ciao Patì, mettiamoci all'opera💛</h1>
+
+  </div>
+
+  <!-- MUSIC -->
+
+  <audio id="music" loop>
+
+    <source src="music.mp3"
+            type="audio/mp3">
+
+  </audio>
+
+  <!-- MUSIC BUTTON -->
+
+  <button id="music-btn"
+          onclick="toggleMusic()">
+
+    🔈
+
+  </button>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="logo">
+
+      Build Our Date 💛
+
+    </div>
+
+    <div class="nav-links">
+
+      <a href="#activities">Attività🎆</a>
+
+      <a href="#gallery">Galleria🤳🏻</a>
+
+      <a href="#map-section">Mappa🗺️</a>
+
+      <a href="#timeline">Timeline⌚</a>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+
+      <p class="mini-title">
+
+        😍 29 Maggio → 3 Giugno 😭
+
+      </p>
+
+      <h1>Build Our Date 💛</h1>
+
+      <p>
+
+        Scegli ciò che preferisci insieme a Patà 🫂
+
+      </p>
+
+      <div id="countdown"></div>
+
+      <button onclick="scrollToActivities()">
+
+        Iniziamo 🎬
+
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- ACTIVITIES -->
+
+  <section class="activities"
+           id="activities">
+
+    <h2>Scegliamo cosa fare 📝</h2>
+
+    <div class="cards">
+
+      <div class="card"
+           onclick="apriMenu('colazione')">
+
+        ☕
+        <span>Colazione</span>
+
+      </div>
+
+      <div class="card"
+           onclick="apriMenu('pranzo')">
+
+        🍝
+        <span>Pranzo</span>
+
+      </div>
+
+      <div class="card"
+           onclick="apriMenu('cena')">
+
+        🍔
+        <span>Cena</span>
+
+      </div>
+
+      <div class="card"
+           onclick="apriMenu('escursioni')">
+
+        🎡
+        <span>Escursioni</span>
+
+      </div>
+
+      <div class="card"
+           onclick="apriMenu('svago')">
+
+        🎮
+        <span>Svago</span>
+
+      </div>
+
+      <div class="card"
+           onclick="apriMenu('perros')">
+
+        🔥
+        <span>Utilizzo del Perros</span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section class="gallery"
+           id="gallery">
+
+    <h2>Aggiungiamo ricordi a quelli già esistenti 📸</h2>
+
+    <div class="gallery-container">
+
+      <img src="images/photo1.jpg">
+      <img src="images/photo2.jpg">
+      <img src="images/photo3.jpg">
+      <img src="images/photo4.jpg">
+      <img src="images/photo5.jpg">
+      <img src="images/photo6.jpg">
+      <img src="images/photo7.jpg">
+      <img src="images/photo8.jpg">
+      <img src="images/photo9.jpg">
+      <img src="images/photo10.jpg">
+      <img src="images/photo11.jpg">
+      <img src="images/photo12.jpg">
+      <img src="images/photo13.jpg">
+      <img src="images/photo14.jpg">
+      <img src="images/photo15.jpg">
+      <img src="images/photo16.jpg">
+      <img src="images/photo17.jpg">
+      <img src="images/photo18.jpg">
+      <img src="images/photo19.jpg">
+      <img src="images/photo20.jpg">
+      <img src="images/photo21.jpg">
+      <img src="images/photo22.jpg">
+
+    </div>
+
+  </section>
+
+  <!-- MAP -->
+
+  <section class="map-section"
+           id="map-section">
+
+    <h2>I nostri posti 📍</h2>
+
+    <div id="map"></div>
+
+  </section>
+
+  <!-- TIMELINE -->
+
+  <section class="timeline"
+           id="timeline">
+
+    <h2>Piccolo recap 📋</h2>
+
+    <div class="days-container">
+
+      <div class="day">
+        <h3>29 Maggio 😍</h3>
+        <ul id="day1"></ul>
+      </div>
+
+      <div class="day">
+        <h3>30 Maggio 🥳</h3>
+        <ul id="day2"></ul>
+      </div>
+
+      <div class="day">
+        <h3>31 Maggio 😝</h3>
+        <ul id="day3"></ul>
+      </div>
+
+      <div class="day">
+        <h3>1 Giugno 😊</h3>
+        <ul id="day4"></ul>
+      </div>
+
+      <div class="day">
+        <h3>2 Giugno 🙁</h3>
+        <ul id="day5"></ul>
+      </div>
+
+      <div class="day">
+        <h3>3 Giugno 😭</h3>
+        <ul id="day6"></ul>
+      </div>
+
+    </div>
+
+    <button class="finish-btn"
+            onclick="finale()">
+
+      Completa l'itinerario 🎁
+
+    </button>
+
+    <button class="finish-btn"
+            onclick="scaricaItinerario()">
+
+      Scarica itinerario ✅
+
+    </button>
+
+  </section>
+
+  <!-- POPUP -->
+
+  <div class="popup"
+       id="popup">
+
+    <div class="popup-content">
+
+      <span class="close"
+            onclick="chiudiPopup()">
+
+        ✖
+
+      </span>
+
+      <h2 id="popup-title"></h2>
+
+      <div id="popup-options"></div>
+
+    </div>
+
+  </div>
+
+  <!-- DAY POPUP -->
+
+  <div class="popup"
+       id="day-popup">
+
+    <div class="popup-content">
+
+      <span class="close"
+            onclick="chiudiDayPopup()">
+
+        ✖
+
+      </span>
+
+      <h2>Scegli il giorno 🗓️</h2>
+
+      <button class="option-btn"
+              onclick="aggiungiAlGiorno('day1')">
+        29 Maggio
+      </button>
+
+      <button class="option-btn"
+              onclick="aggiungiAlGiorno('day2')">
+        30 Maggio
+      </button>
+
+      <button class="option-btn"
+              onclick="aggiungiAlGiorno('day3')">
+        31 Maggio
+      </button>
+
+      <button class="option-btn"
+              onclick="aggiungiAlGiorno('day4')">
+        1 Giugno
+      </button>
+
+      <button class="option-btn"
+              onclick="aggiungiAlGiorno('day5')">
+        2 Giugno
+      </button>
+
+      <button class="option-btn"
+              onclick="aggiungiAlGiorno('day6')">
+        3 Giugno
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- TOAST -->
+
+  <div id="toast">
+
+    Aggiunto 🎉
+
+  </div>
+
+  <!-- FINAL -->
+
+  <section class="final-screen"
+           id="final-screen">
+
+    <div class="cinematic-bg"></div>
+
+    <div class="final-box">
+
+      <h2>Per Patì💛</h2>
+
+      <p id="lettera"></p>
+
+    </div>
+
+  </section>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
